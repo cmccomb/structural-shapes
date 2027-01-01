@@ -27,6 +27,10 @@ centroid, including `Ixy`, with rotation and principal-axis methods.
 **`polar_moi()` is `Ix + Iy`, generally not the torsional constant `J`.**
 Use `torsional_constant()` for supported torsion calculations.
 
+## Cookbook
+
+[Select a catalog wide-flange section](COOKBOOK.md) with a runnable example and reference results.
+
 ## Standard steel sections
 
 Enable `aisc` for 2,299 sections from the AISC Shapes Database v16.0, including
