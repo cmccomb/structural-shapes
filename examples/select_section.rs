@@ -4,11 +4,12 @@ use uom::si::linear_mass_density::kilogram_per_meter;
 
 fn main() {
     let reference = AiscSection::W12X26;
+    let max_depth = meters(0.36);
     let selected = AiscSection::iter()
         .filter(|section| section.family() == SectionFamily::WideFlange)
         .filter(|section| section.moi_x() >= reference.moi_x())
         .filter(|section| match section.dimensions() {
-            SectionDimensions::WideFlange { depth, .. } => depth <= meters(0.36),
+            SectionDimensions::WideFlange { depth, .. } => depth <= max_depth,
             _ => false,
         })
         .min_by(|a, b| {
